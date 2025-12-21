@@ -160,6 +160,10 @@ public class ServletWebServerApplicationContext extends GenericWebApplicationCon
 		}
 	}
 
+	// TODO ENG: Override onRefresh to create the embedded web server.
+	// TODO ZH: 重写 onRefresh 方法，在容器刷新阶段创建内嵌的 Web 服务器（如 Tomcat）。
+	// TODO BREAKPOINT: Good place to debug how Tomcat is started.
+	// TODO CALL-FLOW: AbstractApplicationContext.refresh() -> this.onRefresh() -> createWebServer()
 	@Override
 	protected void onRefresh() {
 		super.onRefresh();
@@ -183,6 +187,9 @@ public class ServletWebServerApplicationContext extends GenericWebApplicationCon
 		}
 	}
 
+	// TODO ENG: Create the WebServer (Tomcat/Jetty/Undertow).
+	// TODO ZH: 创建 Web 服务器实例。
+	// TODO CALL-FLOW: this.onRefresh() -> this.createWebServer()
 	private void createWebServer() {
 		WebServer webServer = this.webServer;
 		ServletContext servletContext = getServletContext();

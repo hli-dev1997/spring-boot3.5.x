@@ -134,16 +134,24 @@ public class AutoConfigurationImportSelector implements DeferredImportSelector, 
 	 * @param annotationMetadata the annotation metadata of the configuration class
 	 * @return the auto-configurations that should be imported
 	 */
+	// TODO ENG: Core logic for selecting auto-configuration classes.
+	// TODO ZH: 自动配置的核心逻辑。负责加载、筛选、排除自动配置类。
+	// TODO BREAKPOINT: Essential breakpoint to understand which auto-configurations are loaded.
+	// TODO CALL-FLOW: ConfigurationClassPostProcessor -> this.selectImports() -> this.getAutoConfigurationEntry()
 	protected AutoConfigurationEntry getAutoConfigurationEntry(AnnotationMetadata annotationMetadata) {
 		if (!isEnabled(annotationMetadata)) {
 			return EMPTY_ENTRY;
 		}
 		AnnotationAttributes attributes = getAttributes(annotationMetadata);
+		// TODO ENG: Load candidate configurations from META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+		// TODO ZH: 从 imports 文件中加载所有候选的自动配置类。
 		List<String> configurations = getCandidateConfigurations(annotationMetadata, attributes);
 		configurations = removeDuplicates(configurations);
 		Set<String> exclusions = getExclusions(annotationMetadata, attributes);
 		checkExcludedClasses(configurations, exclusions);
 		configurations.removeAll(exclusions);
+		// TODO ENG: Filter configurations based on @Conditional annotations (e.g., @ConditionalOnClass).
+		// TODO ZH: 根据条件注解（如 @ConditionalOnClass）过滤掉不满足条件的配置类。
 		configurations = getConfigurationClassFilter().filter(configurations);
 		fireAutoConfigurationImportEvents(configurations, exclusions);
 		return new AutoConfigurationEntry(configurations, exclusions);

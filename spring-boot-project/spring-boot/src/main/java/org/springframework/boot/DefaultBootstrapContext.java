@@ -129,6 +129,9 @@ public class DefaultBootstrapContext implements ConfigurableBootstrapContext {
 	 * {@link ApplicationContext} is prepared.
 	 * @param applicationContext the prepared context
 	 */
+	// TODO ENG: Close the bootstrap context and notify listeners.
+	// TODO ZH: 关闭引导上下文，并通知监听器。这是从 Bootstrap 阶段过渡到 ApplicationContext 阶段的关键点。
+	// TODO CALL-FLOW: SpringApplication.prepareContext() -> this.close()
 	public void close(ConfigurableApplicationContext applicationContext) {
 		this.events.multicastEvent(new BootstrapContextClosedEvent(this, applicationContext));
 	}

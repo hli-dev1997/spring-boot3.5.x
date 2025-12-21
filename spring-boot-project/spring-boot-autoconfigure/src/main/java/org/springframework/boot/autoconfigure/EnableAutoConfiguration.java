@@ -79,6 +79,8 @@ import org.springframework.context.annotation.Import;
 @Documented
 @Inherited
 @AutoConfigurationPackage
+// TODO ENG: Imports the AutoConfigurationImportSelector which loads all auto-configuration classes.
+// TODO ZH: 导入 AutoConfigurationImportSelector，它是自动配置机制的核心入口，负责加载所有自动配置类。
 @Import(AutoConfigurationImportSelector.class)
 public @interface EnableAutoConfiguration {
 
