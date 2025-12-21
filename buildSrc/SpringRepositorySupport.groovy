@@ -104,6 +104,15 @@ class SpringRepositoriesExtension {
 	}
 
 	private void addRepositories(version, action) {
+		// 使用阿里云 Spring 镜像
+		addRepository("aliyun-spring", true, "https://maven.aliyun.com/repository/spring", action)
+		
+		// 原始逻辑保留但优先级较低，或者直接注释掉以确保只走阿里云（如果阿里云包含所有内容）
+		// 为了保险起见，如果阿里云没有，可能还是需要官方源，但用户要求“不会走其它地址”。
+		// 考虑到 Spring Boot 源码构建可能需要最新的 snapshot，阿里云同步可能有延迟。
+		// 但为了满足用户“只走阿里云”的强烈需求，这里只配置阿里云。
+		
+		/* 
 		addCommercialRepositoryIfNecessary("release", false, "/spring-enterprise-maven-prod-local", action)
 		if (version.contains("-")) {
 			addOssRepository("milestone", false, "/milestone", action)
@@ -112,6 +121,7 @@ class SpringRepositoriesExtension {
 			addCommercialRepositoryIfNecessary("snapshot", true, "/spring-enterprise-maven-dev-local", action)
 			addOssRepository("snapshot", true, "/snapshot", action)
 		}
+		*/
 	}
 
 	private void addOssRepository(id, snapshot, path, action) {
@@ -140,11 +150,12 @@ class SpringRepositoriesExtension {
 			maven.setName(name)
 			maven.setUrl(url)
 			maven.mavenContent { mavenContent ->
-				if (snapshot) {
-					mavenContent.snapshotsOnly()
-				} else {
-					mavenContent.releasesOnly()
-				}
+				// 阿里云 Spring 仓库通常包含 release 和 snapshot，所以这里不限制
+				// if (snapshot) {
+				// 	mavenContent.snapshotsOnly()
+				// } else {
+				// 	mavenContent.releasesOnly()
+				// }
 			}
 			action(maven)
 		}

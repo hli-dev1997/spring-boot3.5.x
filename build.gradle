@@ -24,14 +24,33 @@ defaultTasks 'build'
 
 allprojects {
 	group = "org.springframework.boot"
+
+	repositories {
+		maven { url 'https://maven.aliyun.com/repository/public' }
+		maven { url 'https://maven.aliyun.com/repository/central' }
+		maven { url 'https://maven.aliyun.com/repository/spring' }
+		maven { url 'https://maven.aliyun.com/repository/google' }
+		maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+		maven { url 'https://maven.aliyun.com/repository/apache-snapshots' }
+		maven { url 'file:///D:/maven3.9.9/repository' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
 }
 
 subprojects {
 	apply plugin: "org.springframework.boot.conventions"
 
 	repositories {
+		maven { url 'https://maven.aliyun.com/repository/public' }
+		maven { url 'https://maven.aliyun.com/repository/central' }
+		maven { url 'https://maven.aliyun.com/repository/spring' }
+		maven { url 'https://maven.aliyun.com/repository/google' }
+		maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+		maven { url 'https://maven.aliyun.com/repository/apache-snapshots' }
+		maven { url 'file:///D:/maven3.9.9/repository' }
 		mavenCentral()
-		spring.mavenRepositories()
+		gradlePluginPortal()
 	}
 
 	configurations.all {

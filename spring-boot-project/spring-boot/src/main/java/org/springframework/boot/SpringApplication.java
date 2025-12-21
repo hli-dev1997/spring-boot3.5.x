@@ -272,11 +272,21 @@ public class SpringApplication {
 		this.resourceLoader = resourceLoader;
 		Assert.notNull(primarySources, "'primarySources' must not be null");
 		this.primarySources = new LinkedHashSet<>(Arrays.asList(primarySources));
+		// TODO [核心原理] 1. 推断 Web 应用类型 (SERVLET, REACTIVE, NONE)
+		// Deduce the web application type (SERVLET, REACTIVE, NONE)
 		this.properties.setWebApplicationType(WebApplicationType.deduceFromClasspath());
+		// TODO [核心原理] 2. 加载 BootstrapRegistryInitializer
+		// Load BootstrapRegistryInitializers
 		this.bootstrapRegistryInitializers = new ArrayList<>(
 				getSpringFactoriesInstances(BootstrapRegistryInitializer.class));
+		// TODO [核心原理] 3. 加载 ApplicationContextInitializer
+		// Load ApplicationContextInitializers from spring.factories
 		setInitializers((Collection) getSpringFactoriesInstances(ApplicationContextInitializer.class));
+		// TODO [核心原理] 4. 加载 ApplicationListener
+		// Load ApplicationListeners from spring.factories
 		setListeners((Collection) getSpringFactoriesInstances(ApplicationListener.class));
+		// TODO [核心原理] 5. 推断主应用类 (包含 main 方法的类)
+		// Deduce the main application class (the class containing the main method)
 		this.mainApplicationClass = deduceMainApplicationClass();
 	}
 
@@ -299,29 +309,49 @@ public class SpringApplication {
 	 * @return a running {@link ApplicationContext}
 	 */
 	public ConfigurableApplicationContext run(String... args) {
+		// TODO [核心原理] 6. 启动计时器
+		// Start the timer
 		Startup startup = Startup.create();
 		if (this.properties.isRegisterShutdownHook()) {
 			SpringApplication.shutdownHook.enableShutdownHookAddition();
 		}
+		// TODO [核心原理] 7. 创建引导上下文
+		// Create bootstrap context
 		DefaultBootstrapContext bootstrapContext = createBootstrapContext();
 		ConfigurableApplicationContext context = null;
 		configureHeadlessProperty();
+		// TODO [核心原理] 8. 获取并启动 SpringApplicationRunListeners
+		// Get and start SpringApplicationRunListeners
 		SpringApplicationRunListeners listeners = getRunListeners(args);
 		listeners.starting(bootstrapContext, this.mainApplicationClass);
 		try {
 			ApplicationArguments applicationArguments = new DefaultApplicationArguments(args);
+			// TODO [核心原理] 9. 准备 Environment 环境 (加载 application.properties 等)
+			// Prepare the Environment (load application.properties, etc.)
 			ConfigurableEnvironment environment = prepareEnvironment(listeners, bootstrapContext, applicationArguments);
 			Banner printedBanner = printBanner(environment);
+			// TODO [核心原理] 10. 创建 ApplicationContext 容器
+			// Create the ApplicationContext container
 			context = createApplicationContext();
 			context.setApplicationStartup(this.applicationStartup);
+			// TODO [核心原理] 11. 准备 Context (设置 Environment, 执行 Initializers)
+			// Prepare the Context (set Environment, execute Initializers)
 			prepareContext(bootstrapContext, context, environment, listeners, applicationArguments, printedBanner);
+			// TODO [核心原理] 12. 刷新 Context (这是最核心的一步，包括自动配置、Bean 实例化)
+			// Refresh the Context (this is the core step, including auto-configuration, Bean instantiation)
 			refreshContext(context);
+			// TODO [核心原理] 13. 刷新后处理
+			// Post-refresh processing
 			afterRefresh(context, applicationArguments);
 			startup.started();
 			if (this.properties.isLogStartupInfo()) {
 				new StartupInfoLogger(this.mainApplicationClass, environment).logStarted(getApplicationLog(), startup);
 			}
+			// TODO [核心原理] 14. 通知监听器启动完成
+			// Notify listeners that startup is complete
 			listeners.started(context, startup.timeTakenToStarted());
+			// TODO [核心原理] 15. 执行 Runners (ApplicationRunner, CommandLineRunner)
+			// Execute Runners (ApplicationRunner, CommandLineRunner)
 			callRunners(context, applicationArguments);
 		}
 		catch (Throwable ex) {

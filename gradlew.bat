@@ -72,6 +72,8 @@ goto fail
 
 set CLASSPATH=
 
+@rem Set Gradle User Home to D:\maven3.9.9\gradle-repository
+set GRADLE_OPTS=%GRADLE_OPTS% "-Dgradle.user.home=D:\maven3.9.9\gradle-repository"
 
 @rem Execute Gradle
 "%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %*
